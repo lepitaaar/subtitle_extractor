@@ -1,0 +1,10 @@
+services:
+  anissia-subs:
+    build: .
+    container_name: anissia-subs
+    restart: unless-stopped
+    volumes:
+      - ./config.yml:/app/config.yml:ro
+      - ./data:/app/data
+      - /media/downloads/anime:/media/downloads/anime
+    command: ["anissia-subs", "--config", "/app/config.yml", "watch"]

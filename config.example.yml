@@ -1,0 +1,67 @@
+media:
+  watch_dirs:
+    - /media/downloads/anime
+  video_extensions:
+    - .mkv
+    - .mp4
+    - .avi
+  save_subtitle_next_to_video: true
+  subtitle_suffix: ko
+
+anissia:
+  base_url: https://api.anissia.net
+  request_timeout_seconds: 10
+  schedule_cache_ttl_seconds: 21600
+
+matching:
+  title_threshold: 75
+  autocorrect_threshold: 80
+  list_threshold: 70
+  metadata_threshold: 70
+  prefer_exact_episode: true
+  allow_decimal_episode: true
+
+metadata:
+  providers:
+    - local_alias
+    - media_server
+    - anilist
+  anilist_enabled: true
+  media_server_metadata_paths:
+    - .
+  title_types:
+    - korean
+    - native
+    - romaji
+    - english
+  aliases:
+    "Kusuriya no Hitorigoto S2":
+      animeNo: null
+      titles:
+        - 약사의 혼잣말 2기
+        - 薬屋のひとりごと 第2期
+    "Kanokari S5":
+      animeNo: 3421
+      titles:
+        - 여친, 빌리겠습니다 5기
+        - 彼女、お借りします 第5期
+
+subtitle:
+  allowed_extensions:
+    - .smi
+    - .srt
+    - .ass
+    - .ssa
+    - .zip
+    - .7z
+  preferred_makers: []
+  blocked_makers: []
+
+download:
+  retries: 3
+  user_agent: Mozilla/5.0 AnissiaSubs/0.1
+  rate_limit_seconds: 1
+  max_download_bytes: 104857600
+
+database:
+  path: ./data/anissia-subs.db
